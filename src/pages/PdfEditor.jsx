@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import PdfDropZone from '../components/PdfDropZone'
 import PdfPageCard from '../components/PdfPageCard'
 import PdfNameDialog from '../components/PdfNameDialog'
+import { unlockPdf } from '../utils/unlockPdf'
 import {
   readFileAsBytes,
   renderPageThumbnails,
@@ -85,7 +86,7 @@ export default function PdfEditor() {
       for (const file of incoming) {
         try {
           setProgress(`Reading ${file.name}…`)
-          const bytes = await readFileAsBytes(file)
+          const bytes = await unlockPdf(await readFileAsBytes(file))
           const { pageCount } = await getPdfInfo(bytes)
           const id = `f${nextFileId.current}`
           nextFileId.current += 1

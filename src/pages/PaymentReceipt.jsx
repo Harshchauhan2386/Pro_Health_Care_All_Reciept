@@ -23,6 +23,8 @@ function initialData() {
     age: '',
     sex: '',
     refDr: '',
+    idType: 'Barcode',
+    idValue: '',
     paymentMode: 'Cash',
     tests: [createEmptyTest()],
     discount: 0,
@@ -98,6 +100,12 @@ export default function PaymentReceipt() {
 
   return (
     <div className="min-h-screen bg-gray-100 py-6 px-4">
+      <style>{`
+      @media print {
+        @page { margin: 0; }
+        .receipt-print-area { padding: 10mm !important; }
+      }
+    `}</style>
       <div className="max-w-6xl mx-auto">
         <Link
           to="/"
@@ -144,7 +152,7 @@ export default function PaymentReceipt() {
           </div>
 
           {/* Preview column */}
-          <div className="bg-white rounded-lg shadow-sm p-5 overflow-x-auto">
+          <div className="receipt-print-area bg-white rounded-lg shadow-sm p-5 overflow-x-auto">
             <ReceiptPreview data={previewData} total={total} received={received} />
           </div>
         </div>

@@ -61,6 +61,27 @@ export default function PatientDetails({ data, onChange, errors }) {
         <input className={inputClass} value={data.refDr} onChange={set('refDr')} />
       </Field>
 
+      <Field label="Other ID (optional)">
+        <div className="flex gap-2">
+          <select
+            className={inputClass}
+            value={data.idType}
+            onChange={set('idType')}
+          >
+            <option value="Barcode">Barcode</option>
+            <option value="Registration Number">Registration Number</option>
+            <option value="Work ID">Work ID</option>
+          </select>
+          <input
+            className={inputClass}
+            value={data.idValue}
+            onChange={(e) =>
+              onChange({ ...data, idValue: e.target.value.replace(/[^a-zA-Z0-9]/g, '') })
+            }
+          />
+        </div>
+      </Field>
+
       <Field label="Payment Mode *" error={errors.paymentMode}>
         <select className={inputClass} value={data.paymentMode} onChange={set('paymentMode')}>
           <option value="">Select</option>

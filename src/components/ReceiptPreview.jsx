@@ -18,6 +18,8 @@ export default function ReceiptPreview({ data, total, received }) {
     age,
     sex,
     refDr,
+    idType,
+    idValue,
     paymentMode,
     tests,
     discount,
@@ -52,6 +54,12 @@ export default function ReceiptPreview({ data, total, received }) {
           <span className="font-semibold">Ref Dr.: </span>
           {refDr || '—'}
         </div>
+        {idValue ? (
+          <div>
+            <span className="font-semibold">{idType}: </span>
+            {idValue}
+          </div>
+        ) : null}
       </div>
 
       <ReceiptTable tests={tests} />

@@ -106,12 +106,21 @@ export default function DoctorIncentiveReport() {
     }
   }
 
-  const defaultFileName = `incentive-report-${slugify(report.doctorName) || 'doctor'}-${
-    report.periodEnd || report.reportDate || todayISO()
-  }`
+  const defaultFileName = `incentive-report-${slugify(report.doctorName) || 'doctor'}-${report.periodEnd || report.reportDate || todayISO()
+    }`
 
   return (
     <div className="report-layout-reset min-h-screen bg-gray-100 py-6 px-4">
+      <style>{`
+      @media print {
+        @page { margin: 0; }
+        #report-print-area .report-sheet {
+          padding: 10mm !important;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+        }
+      }
+    `}</style>
       <div className="report-layout-reset max-w-5xl mx-auto">
         <div className="no-print space-y-4">
           <div>
